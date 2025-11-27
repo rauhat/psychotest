@@ -1,0 +1,208 @@
+/* -------------------- ЖАЛПЫ СТИЛЬДЕР -------------------- */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f9;
+  color: #333;
+  margin: 0;
+  padding: 0;
+
+  /* --------------------- ОРТАҒА ОРНАЛАСТЫРУ ҮШІН ЖАҢА ҚОСЫМШАЛАР --------------------- */
+  display: flex; /* Flexbox-ты қолдану */
+  justify-content: center; /* Көлденең (горизонтальді) ортаға орналастыру */
+  align-items: center; /* Тік (вертикальді) ортаға орналастыру */
+  min-height: 100vh; /* Бүкіл көру аймағының биіктігін алу */
+  padding: 20px 0; /* Контейнердің жоғары-төмен жиегін алып тастау */
+
+  /* Қажет болса, контенттің асып кетуін өңдеу (мысалы, 10 сұрақ көп болғанда) */
+  /* Тек 100vh-тан асып кетсе ғана айналдыруға мүмкіндік беру */
+  overflow-y: auto;
+}
+
+/* Қажет болса, .container стилі (тек анықтама үшін) */
+.container {
+  background: #fff;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  max-width: 800px;
+  width: 100%;
+  margin: auto; /* Тік ортаға орналастыруға көмектеседі, бірақ Flexbox негізгі жұмысты атқарады */
+  /* margin-bottom: 20px; - бұл жолды алып тастаймыз немесе 'auto' етіп өзгертеміз */
+}
+h1,
+h2 {
+  color: #0056b3;
+  text-align: center;
+}
+
+/* -------------------- СҰРАҚ БЛОГЫ -------------------- */
+.question-block {
+  margin-bottom: 30px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fafafa;
+}
+
+.question-text {
+  font-size: 1.2em;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+/* Жауап беру шкаласы (ең маңызды бөлік) */
+.rating-scale {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start; /* Белгілерді жоғарыдан бастау */
+  margin-top: 15px;
+}
+
+.rating-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+  flex: 1; /* Әр опцияға тең орын беру */
+}
+
+.rating-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid #007bff;
+  margin-bottom: 5px;
+  background-color: #fff;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.rating-option.selected .rating-circle {
+  background-color: #007bff;
+  border-color: #007bff;
+}
+
+.rating-label {
+  font-size: 0.9em;
+  color: #555;
+  text-align: center;
+  width: 90%; /* Белгінің енін реттеу */
+  margin-top: 5px; /* Үстіңгі жиекті ұлғайту */
+  line-height: 1.2;
+}
+
+/* -------------------- БАТЫРМАЛАР ЖӘНЕ НӘТИЖЕЛЕР -------------------- */
+#start-btn,
+#restart-btn,
+#submit-btn {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin-top: 30px;
+  border: none;
+  border-radius: 5px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+#start-btn,
+#restart-btn {
+  background-color: #007bff;
+  color: white;
+}
+
+#start-btn:hover,
+#restart-btn:hover {
+  background-color: #0056b3;
+}
+
+#submit-btn {
+  background-color: #28a745;
+  color: white;
+}
+
+#submit-btn:hover {
+  background-color: #1e7e34;
+}
+
+#results-container {
+  margin-top: 40px;
+}
+
+.chart-container {
+  width: 80%;
+  margin: 20px auto;
+}
+
+#conclusion {
+  margin-top: 30px;
+  padding: 20px;
+  border-top: 2px solid #007bff;
+  background-color: #e9f7ff;
+  border-radius: 5px;
+}
+
+/* -------------------- АДАПТИВТІК (MEDIA QUERIES) -------------------- */
+
+/* 768px-тен кіші экрандар (Планшет және Телефон) */
+@media (max-width: 768px) {
+  body {
+    padding: 0;
+  }
+
+  .container {
+    padding: 20px;
+    margin: 10px auto; /* Кіші экранда жоғары/төмен кішкене жиек қалдырамыз */
+  }
+
+  h1 {
+    font-size: 1.5em;
+  }
+
+  .question-text {
+    font-size: 1.1em;
+  }
+
+  /* Шкаланың батырмаларын кішірейту */
+  .rating-circle {
+    width: 30px;
+    height: 30px;
+    border-width: 2px;
+  }
+
+  .rating-label {
+    font-size: 0.75em; /* Белгі мәтінін кішірейту */
+    width: 100%;
+    padding: 0 2px;
+  }
+
+  /* Батырмалардың ішкі арақашықтығын азайту */
+  #start-btn,
+  #restart-btn,
+  #submit-btn {
+    padding: 12px;
+    font-size: 1em;
+  }
+
+  /* Графикті толық енге жаю */
+  .chart-container {
+    width: 95%;
+  }
+}
+
+/* 480px-тен кіші экрандар (Кіші телефондар) */
+@media (max-width: 480px) {
+  .container {
+    padding: 15px;
+  }
+
+  .rating-label {
+    font-size: 0.7em; /* Белгіні одан әрі кішірейту */
+  }
+
+  /* Шкаланың тығыз орналасуын қамтамасыз ету үшін */
+  .rating-option {
+    margin: 0 1px;
+  }
+}

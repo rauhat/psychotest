@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="kk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Өндірістегі Дау-Дамайлар: Тест</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Өндірістегі Дау-Дамайлар</h1>
+      <p>
+        Өндірістік ортадағы қақтығыстарды шешуге және оларға деген
+        қарым-қатынасыңызды анықтау үшін тесттен өтіңіз.
+      </p>
+
+      <div id="start-screen">
+        <button id="start-btn" onclick="startQuiz()">Тестті Бастау</button>
+      </div>
+
+      <div id="quiz-container" style="display: none"></div>
+
+      <button id="submit-btn" onclick="showResults()" style="display: none">
+        Нәтижелерді Көрсету
+      </button>
+
+      <div id="results-container" style="display: none">
+        <h2>Тест Нәтижелеріңіз</h2>
+        <div class="chart-container">
+          <canvas id="results-chart"></canvas>
+        </div>
+        <div id="percentages"></div>
+        <div id="conclusion"></div>
+        <button id="restart-btn" onclick="restartQuiz()">Қайтадан Өту</button>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
